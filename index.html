@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngô Thu Huyền</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-base: #fcfaf7;        /* Màu Be Kem ấm áp cao cấp */
+            --bg-card: rgba(255, 255, 255, 0.65); /* Kính mờ siêu trong */
+            --mac-header: rgba(243, 235, 233, 0.85); /* Thanh tiêu đề cửa sổ màu hồng xám nhạt */
+            --primary: #ff5c7c;       /* Hồng Rose Gold đậm đà */
+            --primary-light: #ffd2dc; /* Hồng phấn mềm */
+            --accent: #cca590;        /* Be Latte nhạt */
+            --text-main: #2d2426;     /* Nâu đen mộc mạc, dễ đọc */
+            --text-muted: #756467;    /* Nâu xám nhẹ */
+            --border: rgba(230, 210, 200, 0.5); /* Viền màu ấm mờ */
+            --shadow-sm: 0 4px 12px rgba(220, 174, 150, 0.08);
+            --shadow-md: 0 12px 30px rgba(220, 174, 150, 0.18);
+            --shadow-lg: 0 20px 40px rgba(220, 174, 150, 0.25);
+            --radius-lg: 16px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 92, 124, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(204, 165, 144, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+            line-height: 1.6;
+            padding-bottom: 120px; 
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0 40px 0;
+        }
+
+        /* Top Menu Bar chuẩn macOS */
+        .mac-menubar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            height: 28px;
+            background: rgba(252, 250, 247, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            z-index: 1002;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .mac-menubar-left, .mac-menubar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .mac-apple-logo {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .mac-menubar-item {
+            color: var(--text-main);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Hero Header */
+        .hero-header {
+            text-align: center;
+            padding: 80px 0 20px 0;
+        }
+
+        .main-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-main) 20%, var(--primary) 70%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -1.5px;
+        }
+
+        .subtitle {
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* macOS App Window Container */
+        .mac-window {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            overflow: hidden;
+            margin-bottom: 40px;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+        }
+
+        .mac-window:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        /* Thanh tiêu đề cửa sổ macOS */
+        .mac-window-header {
+            background: var(--mac-header);
+            height: 42px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        /* 3 Nút Mac thần thánh */
+        .mac-window-controls {
+            display: flex;
+            gap: 8px;
+            position: absolute;
+            left: 16px;
+            z-index: 5;
+        }
+
+        .mac-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .mac-window-controls:hover .mac-dot {
+            transform: scale(1.1);
+        }
+
+        .mac-dot-close { background-color: #ff5f56; border: 1px solid #e0443e; }
+        .mac-dot-minimize { background-color: #ffbd2e; border: 1px solid #dea123; }
+        .mac-dot-expand { background-color: #27c93f; border: 1px solid #1aab29; }
+
+        .mac-window-title {
+            width: 100%;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        /* Cửa sổ Terminal Rose-Gold */
+        .terminal-window {
+            background: rgba(253, 248, 246, 0.85); 
+            border: 2px solid rgba(255, 92, 124, 0.3);
+            box-shadow: 0 20px 45px rgba(255, 92, 124, 0.12);
+        }
+
+        .terminal-window .mac-window-header {
+            background: rgba(248, 234, 231, 0.9);
+            border-bottom: 1px solid rgba(255, 92, 124, 0.15);
+        }
+
+        .terminal-window .mac-window-title {
+            color: var(--primary);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .terminal-body {
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 40px;
+            color: var(--text-main);
+        }
+
+        /* AVATAR CYBER-GLOW ANIMATION */
+        .avatar-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mac-avatar-frame {
+            width: 160px;
+            height: 160px;
+            border-radius: 38px; 
+            padding: 5px;
+            position: relative;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary-light), var(--primary));
+            background-size: 300% 300%;
+            animation: gradient-rotate 6s ease infinite, avatar-pulse 3s infinite alternate;
+            box-shadow: 0 10px 25px rgba(255, 92, 124, 0.25);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+            cursor: pointer;
+        }
+
+        @keyframes gradient-rotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes avatar-pulse {
+            0% { box-shadow: 0 10px 25px rgba(255, 92, 124, 0.2), 0 0 0 0px rgba(255, 92, 124, 0.1); }
+            100% { box-shadow: 0 15px 35px rgba(255, 92, 124, 0.35), 0 0 0 12px rgba(255, 92, 124, 0); }
+        }
+
+        .mac-avatar-frame:hover {
+            transform: scale(1.08) rotate(3deg);
+            box-shadow: 0 20px 40px rgba(255, 92, 124, 0.45);
+        }
+
+        .mac-avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 33px;
+            border: 4px solid #fff;
+            transition: filter 0.3s;
+        }
+
+        .mac-avatar-frame:hover .mac-avatar {
+            filter: saturate(1.1);
+        }
+
+        /* Toàn bộ văn bản trong Terminal */
+        .terminal-text {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.92rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .terminal-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .terminal-line .prompt {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .terminal-line .cmd {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .terminal-line .val {
+            color: var(--primary);
+            font-weight: 700;
+            background: rgba(255, 92, 124, 0.06);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 92, 124, 0.12);
+        }
+
+        .terminal-line .comment {
+            color: var(--accent);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* Phong cách dải 3 Gạch ngang '---' màu hồng be đặc trưng */
+        .terminal-divider {
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin: 8px 0;
+            opacity: 0.75;
+            user-select: none;
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background-color: var(--primary);
+            animation: blink 1s infinite;
+            margin-left: 4px;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Folder App Window (Cho Dự án) */
+        .app-body {
+            padding: 30px;
+        }
+
+        .app-project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1.5px dashed var(--primary-light);
+            padding-bottom: 16px;
+        }
+
+        .app-project-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .mac-badge {
+            font-family: 'Fira Code', monospace;
+            background: rgba(255, 92, 124, 0.08);
+            color: var(--primary);
+            border: 1px solid var(--primary-light);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .mac-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .mac-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-muted);
+        }
+
+        .app-section {
+            margin-bottom: 20px;
+        }
+
+        .app-section h4 {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .app-section p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Nút kiểu macOS System */
+        .mac-btn {
+            font-family: -apple-system, sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(255, 92, 124, 0.25);
+            border: none;
+            cursor: pointer;
+        }
+
+        .mac-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 18px rgba(255, 92, 124, 0.35);
+        }
+
+        /* Project Retrospective Window */
+        .retro-body {
+            padding: 35px;
+        }
+
+        .retro-segment {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .retro-segment:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .retro-segment h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .retro-segment h3::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: 900;
+        }
+
+        .retro-segment p {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+        }
+
+        /* macOS Bottom Dock Menu */
+        .mac-dock-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1001;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 10px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(220, 174, 150, 0.25);
+            display: flex;
+            align-items: end;
+            gap: 12px;
+        }
+
+        .dock-item {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .dock-item:hover {
+            transform: scale(1.25) translateY(-10px);
+            background: #fff;
+            border-color: var(--primary);
+        }
+
+        .dock-item::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 64px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.8);
+            background: rgba(45, 36, 38, 0.9);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .dock-item:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .dock-dot {
+            width: 4px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.7;
+        }
+
+        .dock-separator {
+            width: 1px;
+            height: 36px;
+            background-color: rgba(0, 0, 0, 0.1);
+            align-self: center;
+        }
+
+        /* 🎵 RETRO CASSETTE MUSIC PLAYER (Màu Hồng & Be siêu xinh xắn) */
+        .music-widget {
+            position: fixed;
+            top: 45px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(254, 243, 240, 0.95);
+            border: 2px solid rgba(255, 92, 124, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 12px 16px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            max-width: 250px;
+        }
+
+        .music-widget:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Đĩa nhạc quay tròn khi hoạt động */
+        .vinyl-disk {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #333 30%, var(--primary) 31%, var(--primary-light) 60%, #444 61%, #111 100%);
+            border: 2px solid #fff;
+            box-shadow: 0 0 10px rgba(255, 92, 124, 0.2);
+            animation: spin 3s linear infinite;
+            animation-play-state: paused;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .vinyl-disk::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--bg-base);
+            border-radius: 50%;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .music-info {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .music-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .music-artist {
+            font-size: 0.68rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Nút Điều Khiển Nhạc Lofi Hồng Xinh */
+        .play-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            flex-shrink: 0;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: #ff3c60;
+        }
+
+        /* 🔔 SYSTEM ALERT DIALOG (Mở khóa tính năng Autoplay nhạc nền) */
+        .system-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(45, 36, 38, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.4s ease;
+        }
+
+        .system-dialog {
+            background: rgba(254, 248, 246, 0.98);
+            border: 2px solid var(--primary-light);
+            border-radius: 18px;
+            width: 320px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(45, 36, 38, 0.25);
+            animation: popup-bounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popup-bounce {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .system-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(0.95); }
+        }
+
+        .system-dialog h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .system-dialog p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .system-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .sys-btn {
+            font-family: -apple-system, sans-serif;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .sys-btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 92, 124, 0.25);
+        }
+
+        .sys-btn-primary:hover {
+            transform: scale(1.05);
+            background: #ff3c60;
+        }
+
+        .sys-btn-secondary {
+            background: #f1eae6;
+            color: var(--text-muted);
+        }
+
+        .sys-btn-secondary:hover {
+            background: #e8ded9;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'Fira Code', monospace;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .terminal-body {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                text-align: center;
+            }
+            .mac-dock-container {
+                width: 90%;
+                overflow-x: auto;
+                justify-content: start;
+                padding: 10px 16px;
+            }
+            .main-title {
+                font-size: 2.3rem;
+            }
+            .music-widget {
+                top: auto;
+                bottom: 95px;
+                right: 50%;
+                transform: translateX(50%);
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🔔 MAC DIALOG OVERLAY (Để mở khoá tự động phát nhạc khi tải trang) -->
+    <div id="welcome-overlay" class="system-overlay">
+        <div class="system-dialog">
+            <div class="system-icon">🎵</div>
+            <h3>Khởi động Âm nhạc?</h3>
+            <p>Cho phép phát nhạc nền Lofi thư giãn khi bạn khám phá không gian học tập của tôi nhé!</p>
+            <div class="system-actions">
+                <button onclick="acceptMusic(true)" class="sys-btn sys-btn-primary">Đồng ý phát</button>
+                <button onclick="acceptMusic(false)" class="sys-btn sys-btn-secondary">Để sau</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🎵 CASSETTE MUSIC WIDGET (Nhạc nền Lofi thư giãn) -->
+    <div class="music-widget">
+        <!-- Chèn file nhạc Lofi yêu thích của bạn vào thẻ src dưới đây -->
+        <audio id="bg-audio" loop>
+            <source src="https://audio.jukehost.co.uk/019f6168-749f-705b-a193-a445e369b5ee" type="audio/mpeg">
+        </audio>
+        <div class="vinyl-disk" id="vinyl"></div>
+        <div class="music-info">
+            <span class="music-title" id="music-title-text">Lofi Study Chill</span>
+            <span class="music-artist">Background Beats</span>
+        </div>
+        <button class="play-btn" onclick="togglePlay()" id="playBtn">▶</button>
+    </div>
+
+    <!-- macOS Menu Bar -->
+    <div class="mac-menubar">
+        <div class="mac-menubar-left">
+            <span class="mac-apple-logo"><svg viewBox="0 0 170 170" width="16" height="16" fill="currentColor">
+                    <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.37.13-9.13-1.9-14.28-6.08-3.58-2.91-7.42-7.66-11.53-14.23-8.39-13.43-13.91-28.74-16.57-45.92-1.35-8.42-2.02-16.86-2.02-25.3 0-14.94 3.53-26.88 10.59-35.81 7.07-8.93 16.03-13.45 26.9-13.57 5.14 0 10.74 1.4 16.79 4.19 6.05 2.79 10.02 4.19 11.9 4.19 1.68 0 5.82-1.5 12.43-4.52 6.6-3.01 12.38-4.4 17.34-4.16 13.56.63 24.11 5.75 31.64 15.37-12.87 7.83-19.16 18.53-18.86 32.1.3 10.22 4.29 18.78 11.97 25.68 7.69 6.91 16.72 10.63 27.1 11.17-2.4 6.83-5.6 13.68-9.58 20.55zM118.66 23.55c0-7.72 2.77-14.81 8.31-21.28.32-.38.74-.74 1.25-1.07 1.06-.5 1.93-.33 2.62.53.22.31.39.77.51 1.38.12.6.18 1.15.18 1.63 0 7.72-3.05 15.01-9.15 21.87-.38.43-.85.83-1.42 1.22-1.08.53-1.93.31-2.56-.66a12.8 12.8 0 0 1-.61-1.93c-.09-.6-.13-1.16-.13-1.69z"/>
+                </svg></span>
+            <span class="mac-menubar-item">Finder</span>
+            <span class="mac-menubar-item">File</span>
+            <span class="mac-menubar-item">Edit</span>
+            <span class="mac-menubar-item">View</span>
+            <span class="mac-menubar-item">Go</span>
+        </div>
+        <div class="mac-menubar-right">
+            <span>Wifi</span>
+            <span>75%</span>
+            <span>Tue 2:26 PM</span>
+        </div>
+    </div>
+
+    <!-- Hero Header -->
+    <div class="container hero-header">
+        <h1 class="main-title">Digital Portfolio</h1>
+        <p class="subtitle">macOS System Platform // @HuyenNgo</p>
+    </div>
+
+    <!-- MAIN INTERFACE -->
+    <main class="container">
+
+        <!-- ABOUT ME WINDOW (Cấu trúc 3 gạch gốc '---' đồng bộ gộp trực tiếp bên trong cửa sổ) -->
+        <section id="about">
+            <div class="mac-window terminal-window">
+                <div class="mac-window-header">
+                    <div class="mac-window-controls">
+                        <span class="mac-dot mac-dot-close"></span>
+                        <span class="mac-dot mac-dot-minimize"></span>
+                        <span class="mac-dot mac-dot-expand"></span>
+                    </div>
+                    <div class="mac-window-title">huyen_ngo — zsh — 80×24</div>
+                </div>
+                
+                <div class="terminal-body">
+                    <div class="avatar-container">
+                        <div class="mac-avatar-frame">
+                            <img src="gen-h-1.jpg" alt="Ngô Thu Huyền" class="mac-avatar">
+                        </div>
+                    </div>
+                    
+                    <div class="terminal-text">
+                        <div class="terminal-line">
+                            <span class="cmd">ve_ban_than.txt</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="comment"># Cá nhân hóa dữ liệu hệ thống</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="cmd">họ_tên:</span> <span class="val">"Ngô Thu Huyền"</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="cmd">chuyên_ngành:</span> <span class="val">"Quản trị Kinh doanh"</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="cmd">sở_thích:</span> <span class="val">["Chơi game", "Đánh đàn", "Vẽ"]</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="cmd">hiệu_suất:</span> <span class="val">"Làm chủ chuỗi công nghệ AI"</span>
+                        </div>
+
+                        <!-- 3 GẠCH THẦN THÁNH '---' ĐƯỢC PHỤC HỒI HOÀN TOÀN Ở ĐÂY -->
+                        <div class="terminal-divider">--------------------------------------</div>
+
+                        <div class="terminal-line">
+                            <span class="cmd">cac_dinh_huong_hoc_tap.txt</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="comment">Tích hợp vững chắc kiến thức Quản trị kinh doanh cốt lõi với khả năng ứng dụng công nghệ hiện đại. Tối ưu hóa việc phân tích dữ liệu và thiết kế kế hoạch số trong môi trường doanh nghiệp.</span>
+                        </div>
+
+                        <div class="terminal-divider">--------------------------------------</div>
+
+                        <div class="terminal-line">
+                            <span class="cmd">cac_muc_tieu_portfolio.txt</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="comment">Xây dựng không gian lưu trữ và minh chứng sống động cho các dự án môn học. Khẳng định tư duy tổ chức dữ liệu khoa học, năng lực Prompt Engineering và quản trị nhóm chuyên nghiệp.</span><span class="terminal-cursor"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACADEMIC PROJECTS WINDOWS -->
+        <section id="projects">
+            
+            <!-- LAB 1 -->
+            <div class="mac-window" id="b1">
+                <div class="mac-window-header">
+                    <div class="mac-window-controls">
+                        <span class="mac-dot mac-dot-close"></span>
+                        <span class="mac-dot mac-dot-minimize"></span>
+                        <span class="mac-dot mac-dot-expand"></span>
+                    </div>
+                    <div class="mac-window-title">Finder — Lab-01-File-System</div>
+                </div>
+                <div class="app-body">
+                    <div class="app-project-meta">
+                        <h3 class="app-project-title">Bài 1: Thiết Lập Cấu Trúc Thư Mục Chuẩn Hóa</h3>
+                        <span class="mac-badge">Lab #01</span>
+                    </div>
+                    <div class="mac-tags">
+                        <span class="mac-tag">File Tree</span>
+                        <span class="mac-tag">System Design</span>
+                        <span class="mac-tag">Best Practice</span>
+                    </div>
+                    <div class="app-section">
+                        <h4>🎯 Mục tiêu dự án</h4>
+                        <p>Xây dựng sơ đồ phân cấp dữ liệu học thuật logic, ứng dụng bộ quy tắc đặt tên file khoa học để ngăn chặn việc thất thoát dữ liệu và nâng tốc độ tìm kiếm lên tối đa.</p>
+                    </div>
+                    <div class="app-section">
+                        <h4>📝 Quá trình triển khai</h4>
+                        <p>Thiết lập bản vẽ cây thư mục lưu trữ thực tế trên máy tính cá nhân. Định hình các quy ước viết tắt tên tệp tin nhất quán và chụp màn hình các minh chứng thao tác tích hợp vào hệ thống.</p>
+                    </div>
+                    <a href="https://docs.google.com/document/d/1mNNvrBE79XS_2DjU_1yJuf0gomA0L6XyYzqidWB1t_4/edit?tab=t.0#heading=h.ky6lv4aygl0s" target="_blank" class="mac-btn">Chạy ứng dụng &gt;</a>
+                </div>
+            </div>
+
+            <!-- LAB 2 -->
+            <div class="mac-window" id="b2">
+                <div class="mac-window-header">
+                    <div class="mac-window-controls">
+                        <span class="mac-dot mac-dot-close"></span>
+                        <span class="mac-dot mac-dot-minimize"></span>
+                        <span class="mac-dot mac-dot-expand"></span>
+                    </div>
+                    <div class="mac-window-title">Safari — Lab-02-Scholar-Search</div>
+                </div>
+                <div class="app-body">
+                    <div class="app-project-meta">
+                        <h3 class="app-project-title">Bài 2: Bộ Lọc Dữ Liệu Học Thuật Nâng Cao</h3>
+                        <span class="mac-badge">Lab #02</span>
+                    </div>
+                    <div class="mac-tags">
+                        <span class="mac-tag">Operators</span>
+                        <span class="mac-tag">Google Scholar</span>
+                        <span class="mac-tag">Evaluating Data</span>
+                    </div>
+                    <div class="app-section">
+                        <h4>🎯 Mục tiêu dự án</h4>
+                        <p>Làm chủ các thuật toán tìm kiếm dữ liệu lớn để sàng lọc nguồn tài liệu nghiên cứu chuẩn học thuật có độ uy tín cao, rèn luyện kỹ năng tư duy phản biện.</p>
+                    </div>
+                    <div class="app-section">
+                        <h4>📝 Quá trình triển khai</h4>
+                        <p>Sử dụng kết hợp các toán tử nâng cao trên Google Scholar để khoanh vùng tài liệu gốc. Tiến hành lập ma trận phân tích, so sánh các chỉ số trích dẫn khoa học để thẩm định tính pháp lý nguồn tin.</p>
+                    </div>
+                    <a href="https://docs.google.com/document/d/1oEwHFd8fN0Y3UnwlANpz5tWW1haInsFewfWPy5mFbY4/edit?tab=t.0#heading=h.3g4xc2fddv23" target="_blank" class="mac-btn">Chạy ứng dụng &gt;</a>
+                </div>
+            </div>
+
+            <!-- LAB 3 -->
+            <div class="mac-window" id="b3">
+                <div class="mac-window-header">
+                    <div class="mac-window-controls">
+                        <span class="mac-dot mac-dot-close"></span>
+                        <span class="mac-dot mac-dot-minimize"></span>
+                        <span class="mac-dot mac-dot-expand"></span>
+                    </div>
+                    <div class="mac-window-title">Playground — Lab-03-Prompt-Engineering</div>
+                </div>
+                <div class="app-body">
+                    <div class="app-project-meta">
+                        <h3 class="app-project-title">Bài 3: Kỹ Nghệ Câu Lệnh (Prompt Engineering)</h3>
+                        <span class="mac-badge">Lab #03</span>
+                    </div>
+                    <div class="mac-tags">
+                        <span class="mac-tag">LLM Prompting</span>
+                        <span class="mac-tag">System Prompt</span>
+                        <span class="mac-tag">Response Tuning</span>
+                    </div>
+                    <div class="app-section">
+                        <h4>🎯 Mục tiêu dự án</h4>
+                        <p>Sử dụng phương pháp giao tiếp cấu trúc cao với các mô hình AI lớn, định hình câu lệnh tối ưu để trích xuất câu trả lời có độ chính xác khoa học xuất sắc.</p>
+                    </div>
+                    <div class="app-section">
+                        <h4>📝 Quá trình triển khai</h4>
+                        <p>Thực hiện so sánh đối chiếu câu lệnh sơ khai với cấu trúc câu lệnh nâng cao (bao gồm thiết lập Bối cảnh, Vai trò chuyên gia, Hướng dẫn từng bước và Quy chuẩn đầu ra) để đo lường độ cải tiến thông tin của AI.</p>
+                    </div>
+                    <a href="https://docs.google.com/document/d/1rt5NYVrkm2R1A-G2O7fpw2DQDQ6MzIb2o6koO1g2JdI/edit?tab=t.0" target="_blank" class="mac-btn">Chạy ứng dụng &gt;</a>
+                </div>
+            </div>
+
+            <!-- LAB 4 -->
+            <div class="mac-window" id="b4">
+                <div class="mac-window-header">
+                    <div class="mac-window-controls">
+                        <span class="mac-dot mac-dot-close"></span>
+                        <span class="mac-dot mac-dot-minimize"></span>
+                        <span class="mac-dot mac-dot-expand"></span>
+                    </div>
+                    <div class="mac-window-title">Trello — Lab-04-Team-Workspace</div>
+                </div>
+                <div class="app-body">
+                    <div class="app-project-meta">
+                        <h3 class="app-project-title">Bài 4: Thiết Lập Không Gian Cộng Tác Số Nhóm</h3>
+                        <span class="mac-badge">Lab #04</span>
+                    </div>
+                    <div class="mac-tags">
+                        <span class="mac-tag">Notion/Trello</span>
+                        <span class="mac-tag">Task Tracking</span>
+                        <span class="mac-tag">Workspace Design</span>
+                    </div>
+                    <div class="app-section">
+                        <h4>🎯 Mục tiêu dự án</h4>
+                        <p>Xây dựng nền tảng làm việc trực tuyến minh bạch, nâng cao hiệu quả theo dõi mục tiêu, phân bổ tác vụ nhóm và quản lý tiến trình công việc tự động.</p>
+                    </div>
+                    <div class="app-section">
+                        <h4>📝 Quá trình triển khai</h4>
+                        <p>Xây dựng quy trình Agile Kanban trên bảng công việc chung. Gán nhãn nhiệm vụ rõ ràng cho từng nhân sự và thực hiện trích xuất dữ liệu lịch sử cộng tác làm minh chứng cho sự tương tác hiệu quả.</p>
+                    </div>
+                    <a href="https://docs.google.com/document/d/1SB9aFNdeCVs-xuqeoaFULdvWmicrG35BAMOgXUE0i24/edit?tab=t.0" target="_blank" class="mac-btn">Chạy ứng dụng &gt;</a>
+                </div>
+            </div>
+
+            <!-- LAB 5 -->
+            <div class="mac-window" id="b5">
+                <div class="mac-window-header">
+                    <div class="mac-window-controls">
+                        <span class="mac-dot mac-dot-close"></span>
+                        <span class="mac-dot mac-dot-minimize"></span>
+                        <span class="mac-dot mac-dot-expand"></span>
+                    </div>
+                    <div class="mac-window-title">Photoshop — Lab-05-AI-Content-Creation</div>
+                </div>
+                <div class="app-body">
+                    <div class="app-project-meta">
+                        <h3 class="app-project-title">Bài 5: Sáng Tạo Nội Dung Số Hóa Qua Chuỗi Công Cụ AI</h3>
+                        <span class="mac-badge">Lab #05</span>
+                    </div>
+                    <div class="mac-tags">
+                        <span class="mac-tag">Midjourney</span>
+                        <span class="mac-tag">Canva Magic</span>
+                        <span class="mac-tag">Generative Art</span>
+                    </div>
+                    <div class="app-section">
+                        <h4>🎯 Mục tiêu dự án</h4>
+                        <p>Phối hợp nhịp nhàng giữa trí tuệ nhân tạo và bộ lọc sáng tạo của con người, xây dựng trọn vẹn bộ chiến dịch truyền thông về lối sống xanh đặc sắc.</p>
+                    </div>
+                    <div class="app-section">
+                        <h4>📝 Quá trình triển khai</h4>
+                        <p>Chỉ định Gemini kiến tạo cấu trúc nội dung. Điều phối Midjourney vẽ tranh đồ họa 3D ấn tượng. Kết hợp và tinh chỉnh thủ công trên Canva Magic (sắp đặt lại hơn 50% bố cục và việt hóa văn bản lỗi) để bảo toàn nét cá nhân độc nhất.</p>
+                    </div>
+                    <a href="https://docs.google.com/document/d/1SXSBJa2Heb5ds9QpocV0fCgGEoyHZ4PXBQzsq3Ftd9Q/edit?tab=t.0" target="_blank" class="mac-btn">Chạy ứng dụng &gt;</a>
+                </div>
+            </div>
+
+            <!-- LAB 6 -->
+            <div class="mac-window" id="b6">
+                <div class="mac-window-header">
+                    <div class="mac-window-controls">
+                        <span class="mac-dot mac-dot-close"></span>
+                        <span class="mac-dot mac-dot-minimize"></span>
+                        <span class="mac-dot mac-dot-expand"></span>
+                    </div>
+                    <div class="mac-window-title">Shield — Lab-06-Ethics-AI</div>
+                </div>
+                <div class="app-body">
+                    <div class="app-project-meta">
+                        <h3 class="app-project-title">Bài 6: Đạo Đức Số & Liêm Chính Học Thuật Ứng Dụng AI</h3>
+                        <span class="mac-badge">Lab #06</span>
+                    </div>
+                    <div class="mac-tags">
+                        <span class="mac-tag">Plagiarism Check</span>
+                        <span class="mac-tag">Fact Check</span>
+                        <span class="mac-tag">AI Ethics</span>
+                    </div>
+                    <div class="app-section">
+                        <h4>🎯 Mục tiêu dự án</h4>
+                        <p>Nhận thức sâu sắc các rủi ro về mặt dữ liệu số của AI, thiết lập tư duy nghiên cứu nghiêm túc và học hỏi các quy chế kiểm soát AI từ các định chế giáo dục uy tín.</p>
+                    </div>
+                    <div class="app-section">
+                        <h4>📝 Quá trình triển khai</h4>
+                        <p>Nghiên cứu đối sáng khung đạo đức AI của ĐHQGHN và ULAW. Giải quyết đề tài thực tế CSR của TH True Milk, xây dựng quy trình rà soát phát hiện các điểm lỗi dữ liệu tự động (hallucination) từ ChatGPT và bổ sung trích nguồn chuẩn học thuật.</p>
+                    </div>
+                    <a href="https://docs.google.com/document/d/1vlVcydsbGkDhwGUfedmAR7HYZ1S-Iy3kQUsiQJfkpPc/edit?tab=t.0" target="_blank" class="mac-btn">Chạy ứng dụng &gt;</a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RETROSPECTIVE WINDOW -->
+        <section id="reflection">
+            <div class="mac-window">
+                <div class="mac-window-header">
+                    <div class="mac-window-controls">
+                        <span class="mac-dot mac-dot-close"></span>
+                        <span class="mac-dot mac-dot-minimize"></span>
+                        <span class="mac-dot mac-dot-expand"></span>
+                    </div>
+                    <div class="mac-window-title">Document — Project-Retrospective</div>
+                </div>
+                
+                <div class="retro-body">
+                    <div class="retro-segment">
+                        <h3>Cảm Nhận Hành Trình</h3>
+                        <p>Hành trình hoàn thiện Digital Portfolio này là bước nhảy vọt quan trọng giúp tôi hệ thống hóa và cụ thể hóa năng lực của mình trong môi trường làm việc số hóa. Mỗi dòng code viết ra, mỗi cấu trúc thư mục được căn chỉnh đều phản ánh tư duy kỷ luật và khoa học.</p>
+                    </div>
+                    <div class="retro-segment">
+                        <h3>Trụ Cột Năng Lực Đã Rèn Luyện</h3>
+                        <p><strong>Kiến trúc cấu trúc:</strong> Khả năng thiết lập mô hình dữ liệu đồng bộ, rõ ràng, gia tăng khả năng làm việc nhóm hiệu suất cao.</p>
+                        <p><strong>Nghiên cứu & Sàng lọc:</strong> Sử dụng hệ điều hành tìm kiếm thông minh và công cụ Prompt chuẩn để giải các bài toán thông tin phức tạp chỉ trong vài phút.</p>
+                        <p><strong>Đạo đức & Định hướng:</strong> Ý thức rõ nét việc tôn trọng sở hữu trí tuệ, liên tục rà soát dữ liệu chống hiện tượng ngụy tạo dữ liệu từ AI để ứng dụng lành mạnh vào nghiên cứu tương lai.</p>
+                    </div>
+                    <div class="retro-segment">
+                        <h3>Tầm Nhìn & Ứng Dụng Thực Tế</h3>
+                        <p>Bộ kỹ năng toàn diện này sẽ là vũ khí chiến lược đi theo tôi suốt chặng đường học tập sắp tới, đặc biệt trong việc xây dựng các đề tài tốt nghiệp chuyên sâu và định hình các dự án khởi nghiệp mang tính đột phá kỹ thuật sau này.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- macOS Bottom Dock Menu -->
+    <div class="mac-dock-container">
+        <a href="#about" class="dock-item" data-tooltip="Giới thiệu bản thân">
+            👤
+            <span class="dock-dot"></span>
+        </a>
+        <div class="dock-separator"></div>
+        <a href="#b1" class="dock-item" data-tooltip="Lab 1: Cây Thư Mục">
+            📁
+            <span class="dock-dot"></span>
+        </a>
+        <a href="#b2" class="dock-item" data-tooltip="Lab 2: Tìm Kiếm Học Thuật">
+            🔍
+            <span class="dock-dot"></span>
+        </a>
+        <a href="#b3" class="dock-item" data-tooltip="Lab 3: Prompt Engineering">
+            🤖
+            <span class="dock-dot"></span>
+        </a>
+        <a href="#b4" class="dock-item" data-tooltip="Lab 4: Cộng Tác Số Nhóm">
+            🤝
+            <span class="dock-dot"></span>
+        </a>
+        <a href="#b5" class="dock-item" data-tooltip="Lab 5: Multi-AI Content">
+            🎨
+            <span class="dock-dot"></span>
+        </a>
+        <a href="#b6" class="dock-item" data-tooltip="Lab 6: Đạo Đức AI">
+            🛡️
+            <span class="dock-dot"></span>
+        </a>
+        <div class="dock-separator"></div>
+        <a href="#reflection" class="dock-item" data-tooltip="Tổng kết hành trình">
+            📝
+            <span class="dock-dot"></span>
+        </a>
+    </div>
+
+    <footer>
+        <p>// Designed and Built on macOS Rose Gold System • Ngô Thu Huyền © 2026</p>
+    </footer>
+
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const playBtn = document.getElementById('playBtn');
+        const vinyl = document.getElementById('vinyl');
+        const overlay = document.getElementById('welcome-overlay');
+
+        // Hàm xử lý khi bấm đồng ý phát nhạc ở hộp thông báo Chào mừng
+        function acceptMusic(shouldPlay) {
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 400);
+
+            if (shouldPlay) {
+                playMusic();
+            }
+        }
+
+        // Chạy âm nhạc
+        function playMusic() {
+            audio.play().then(() => {
+                playBtn.textContent = '⏸';
+                vinyl.style.animationPlayState = 'running';
+            }).catch(err => {
+                console.log("Trình duyệt chặn autoplay âm thanh: ", err);
+            });
+        }
+
+        // Bật/Tắt thủ công bằng trình phát Lofi
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = '⏸';
+                vinyl.style.animationPlayState = 'running';
+            } else {
+                audio.pause();
+                playBtn.textContent = '▶';
+                vinyl.style.animationPlayState = 'paused';
+            }
+        }
+
+        // macOS Dock Icon animation
+        const dockItems = document.querySelectorAll('.dock-item');
+        dockItems.forEach(item => {
+            item.addEventListener('click', () => {
+                item.style.transform = 'scale(0.9) translateY(5px)';
+                setTimeout(() => {
+                    item.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html> 
